@@ -17,11 +17,12 @@ RUN npm install --global @opencode/cli
 
 # Render's Docker SSH support needs a usable shell and ~/.ssh with strict permissions.
 RUN useradd --create-home --shell /bin/bash --uid 10001 coder \
-    && mkdir -p /root/.ssh /home/coder/.ssh /data \
+    && mkdir -p /root/.ssh /home/coder/.ssh /data /usr/local/lib/subzero \
     && chmod 0700 /root/.ssh /home/coder/.ssh \
     && chown -R coder:coder /home/coder \
     && usermod --unlock root
 
+COPY server.js proxy.js /usr/local/lib/subzero/
 COPY start.sh /usr/local/bin/start-workstation
 RUN chmod 0755 /usr/local/bin/start-workstation
 
